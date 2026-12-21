@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CCTV AI Kit</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/app.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header class="kepala">
+  <h1>CCTV AI Kit</h1>
+  <p id="deteksi" class="keadaan">Memuat dashboard...</p>
+</header>
+<main>
+  <section id="kamera" class="daftar-kamera" aria-label="Kamera"></section>
+  <section class="kejadian" aria-labelledby="judul-kejadian">
+    <h2 id="judul-kejadian">Kejadian hari ini</h2>
+    <p id="kejadian-kosong" class="redup">Belum ada kejadian hari ini.</p>
+    <ol id="kejadian" class="daftar-kejadian"></ol>
+  </section>
+</main>
+<template id="kartu-kamera">
+  <article class="kartu">
+    <header class="kartu-kepala">
+      <h2 class="nama"></h2>
+      <span class="tanda">Menunggu kamera</span>
+    </header>
+    <div class="layar">
+      <video class="langsung" autoplay muted playsinline></video>
+      <img class="ai" alt="Tampilan AI: gambar terbaru yang sudah ditandai" hidden>
+      <p class="pesan" hidden></p>
+    </div>
+    <div class="pilihan" role="group" aria-label="Pilih tampilan">
+      <button type="button" class="pilih-langsung" aria-pressed="true">Langsung</button>
+      <button type="button" class="pilih-ai" aria-pressed="false">Tampilan AI</button>
+    </div>
+    <p class="masalah" hidden></p>
+    <div class="gerak" hidden>
+      <div class="arah">
+        <button type="button" class="atas" data-arah="atas">Atas</button>
+        <button type="button" class="kiri" data-arah="kiri">Kiri</button>
+        <button type="button" class="berhenti">Berhenti</button>
+        <button type="button" class="kanan" data-arah="kanan">Kanan</button>
+        <button type="button" class="bawah" data-arah="bawah">Bawah</button>
+      </div>
+      <div class="zum">
+        <button type="button" data-arah="perkecil">Perkecil</button>
+        <button type="button" data-arah="perbesar">Perbesar</button>
+      </div>
+      <select class="preset" aria-label="Pindah ke preset" hidden>
+        <option value="">Pindah ke preset...</option>
+      </select>
+      <p class="gerak-pesan" hidden></p>
+    </div>
+  </article>
+</template>
+</body>
+</html>

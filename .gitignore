@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+
+# Rahasia dan pengaturan pribadi
+.env
+.env.*
+pengaturan.ini
+*.session
+
+# Data kerja: database, rekaman, klip, foto kejadian
+data/
+sementara-tes/
+recordings/
+clips/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.mp4
+*.mkv
+*.ts
+# Satu-satunya video yang ikut: video contoh berlisensi CC0 (lihat NOTICE.md)
+!contoh/video-contoh.mp4
+
+node_modules/
