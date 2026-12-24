@@ -102,7 +102,7 @@ def test_nama_folder_huruf_kecil_tanpa_spasi():
         if not path.is_dir() or skipped(path, REPO):
             continue
         where = path.relative_to(REPO).as_posix()
-        if where in LEGACY_DIRS:
+        if where == ".github" or where in LEGACY_DIRS:  # Nama baku GitHub Actions, isi folder tetap diperiksa.
             continue
         if not re.match(r"^[a-z0-9][a-z0-9-]*$", path.name):
             bad.append(where)
